@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router'
 import { ArrowLeft, Pencil, Share2, Copy } from 'lucide-react'
 import { useVehicleDetail, useVehicleImages, useDefaultShotlist } from '@/hooks/useVehicleDetail'
 import { ImageGallery } from '@/components/vehicle/ImageGallery'
+import { ImageUploader } from '@/components/vehicle/ImageUploader'
 import { SpecsPanel } from '@/components/vehicle/SpecsPanel'
 import { ShotChecklist } from '@/components/vehicle/ShotChecklist'
 import { useDeleteImage } from '@/hooks/useImageManagement'
@@ -95,6 +96,7 @@ export function VehicleDetailPage() {
             onDeleteImage={(imgId) => deleteImage({ vehicleId: id!, imageId: imgId })}
             canEdit
           />
+          <ImageUploader vehicleId={id!} />
           {/* Web note: video upload requires phone camera — view only if media_urls exist */}
           {(vehicle as unknown as { media_urls?: string[] }).media_urls?.length ? (
             <div>
