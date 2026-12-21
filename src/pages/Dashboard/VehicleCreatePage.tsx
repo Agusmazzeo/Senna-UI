@@ -19,6 +19,17 @@ const schema = z.object({
 })
 type FormValues = z.infer<typeof schema>
 
+const FIELDS: { name: keyof FormValues; label: string; type: string }[] = [
+  { name: 'vin',            label: 'VIN',              type: 'text' },
+  { name: 'plate',          label: 'Placa',             type: 'text' },
+  { name: 'price',          label: 'Precio (MXN)',      type: 'number' },
+  { name: 'odometer',       label: 'Kilometraje (km)',  type: 'number' },
+  { name: 'exterior_color', label: 'Color exterior',    type: 'text' },
+  { name: 'interior_color', label: 'Color interior',    type: 'text' },
+]
+
+const INPUT_CLASS = 'w-full border border-border rounded-xl px-3.5 py-2.5 text-sm bg-surface text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition-shadow'
+
 export function VehicleCreatePage() {
   const navigate = useNavigate()
   const qc = useQueryClient()
@@ -41,13 +52,11 @@ export function VehicleCreatePage() {
 
   const onSubmit = async (values: FormValues) => {
     if (!catalog.year || !catalog.make || !catalog.model || !catalog.trim) {
-      alert('Please select Year, Make, Model, and Trim from the Catalog.')
+      alert('Selecciona Año, Marca, Modelo y Versión del catálogo.')
       return
     }
-
     const price = values.price ? parseFloat(values.price) : undefined
     const odometer = values.odometer ? parseInt(values.odometer, 10) : undefined
-
     const vehicle = await mutateAsync({
       vin: values.vin,
       plate: values.plate,
@@ -65,46 +74,52 @@ export function VehicleCreatePage() {
   }
 
   return (
-    <div className="p-6 max-w-2xl">
+    <div className="p-6 w-full max-w-2xl">
       <div className="flex items-center gap-4 mb-6">
-        <Link to="/dashboard/vehicles" className="text-gray-500 hover:text-gray-900">
+        <Link to="/dashboard/vehicles" className="text-text-secondary hover:text-text-primary transition-colors">
           <ArrowLeft className="w-5 h-5" />
         </Link>
-        <h1 className="text-xl font-bold text-gray-900">Add Vehicle</h1>
+        <h1 className="text-xl font-bold text-text-primary">Agregar vehículo</h1>
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3 mb-4">
-          Failed to create vehicle. Please try again.
+        <div
+          className="text-sm rounded-xl px-4 py-3 mb-5 border"
+          style={{ backgroundColor: '#FFF1F2', borderColor: '#FECDD3', color: '#BE123C' }}
+        >
+          No se pudo crear el vehículo. Por favor intenta de nuevo.
         </div>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-        <div className="bg-white rounded-xl border border-gray-100 p-5">
-          <h2 className="text-sm font-semibold text-gray-700 mb-4">Vehicle Configuration</h2>
-          <CatalogSelector value={catalog} onChange={setCatalog} />
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        {/* Catalog */}
+        <div className="bg-surface rounded-2xl border border-border overflow-hidden">
+          <div className="flex items-center gap-2.5 px-4 py-3 border-b border-border" style={{ backgroundColor: '#FAFAFA' }}>
+            <div className="w-0.5 h-4 rounded-full" style={{ backgroundColor: '#0EA5E9' }} />
+            <span className="text-xs font-semibold uppercase tracking-widest text-text-secondary">Configuración del vehículo</span>
+          </div>
+          <div className="p-4">
+            <CatalogSelector value={catalog} onChange={setCatalog} />
+          </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-gray-100 p-5">
-          <h2 className="text-sm font-semibold text-gray-700 mb-4">Details</h2>
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              { name: 'vin' as const, label: 'VIN', type: 'text' },
-              { name: 'plate' as const, label: 'Plate', type: 'text' },
-              { name: 'price' as const, label: 'Price (USD)', type: 'number' },
-              { name: 'odometer' as const, label: 'Odometer (km)', type: 'number' },
-              { name: 'exterior_color' as const, label: 'Exterior Color', type: 'text' },
-              { name: 'interior_color' as const, label: 'Interior Color', type: 'text' },
-            ].map(({ name, label, type }) => (
+        {/* Details */}
+        <div className="bg-surface rounded-2xl border border-border overflow-hidden">
+          <div className="flex items-center gap-2.5 px-4 py-3 border-b border-border" style={{ backgroundColor: '#FAFAFA' }}>
+            <div className="w-0.5 h-4 rounded-full" style={{ backgroundColor: '#0EA5E9' }} />
+            <span className="text-xs font-semibold uppercase tracking-widest text-text-secondary">Datos adicionales</span>
+          </div>
+          <div className="p-4 grid grid-cols-2 gap-4">
+            {FIELDS.map(({ name, label, type }) => (
               <div key={name}>
-                <label className="block text-sm font-medium text-gray-700 mb-1">{label}</label>
+                <label className="block text-sm font-medium text-text-primary mb-1.5">{label}</label>
                 <input
                   type={type}
                   step={type === 'number' ? 'any' : undefined}
                   {...register(name)}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className={INPUT_CLASS}
                 />
-                {errors[name] && <p className="text-red-600 text-xs mt-1">{errors[name]?.message}</p>}
+                {errors[name] && <p className="text-xs mt-1" style={{ color: '#BE123C' }}>{errors[name]?.message}</p>}
               </div>
             ))}
           </div>
@@ -113,9 +128,10 @@ export function VehicleCreatePage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full bg-indigo-600 text-white rounded-lg py-2.5 text-sm font-medium hover:bg-indigo-700 disabled:opacity-50"
+          className="w-full text-white rounded-xl py-2.5 text-sm font-bold tracking-wide transition-colors disabled:opacity-50"
+          style={{ backgroundColor: isSubmitting ? '#0284C7' : '#0EA5E9' }}
         >
-          {isSubmitting ? 'Creating…' : 'Create Vehicle'}
+          {isSubmitting ? 'Creando…' : 'Crear vehículo'}
         </button>
       </form>
     </div>

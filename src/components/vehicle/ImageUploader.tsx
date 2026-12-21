@@ -7,6 +7,8 @@ interface Props {
   vehicleId: string
 }
 
+const INPUT_CLASS = 'w-full border border-border rounded-xl px-3.5 py-2.5 text-sm bg-surface text-text-primary focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition-shadow'
+
 export function ImageUploader({ vehicleId }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [imageType, setImageType] = useState('')
@@ -42,47 +44,58 @@ export function ImageUploader({ vehicleId }: Props) {
   const slugOptions = shotlist?.items.map((item) => ({ value: item.slug, label: item.name })) ?? []
 
   return (
-    <div className="border border-dashed border-indigo-200 bg-indigo-50/50 rounded-xl p-4 space-y-3">
-      <h3 className="text-sm font-semibold text-gray-700">Upload Image</h3>
+    <div className="rounded-2xl border border-border bg-canvas p-5 space-y-4">
+      {/* Header */}
+      <div className="flex items-center gap-2.5">
+        <div className="w-0.5 h-4 rounded-full" style={{ backgroundColor: '#0EA5E9' }} />
+        <span className="text-xs font-semibold uppercase tracking-widest text-text-secondary">Subir imagen</span>
+      </div>
 
       {error && (
-        <div className="text-red-600 text-xs bg-red-50 rounded px-2 py-1">Upload failed. Check file type/size (max 10MB).</div>
+        <div
+          className="text-xs rounded-lg px-3 py-2 border"
+          style={{ backgroundColor: '#FFF1F2', borderColor: '#FECDD3', color: '#BE123C' }}
+        >
+          Error al subir. Verifica el tipo y tamaño del archivo (máx. 10 MB).
+        </div>
       )}
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">Shot Type</label>
+          <label className="block text-sm font-medium text-text-primary mb-1.5">Tipo de toma</label>
           <select
             value={imageType}
             onChange={(e) => setImageType(e.target.value)}
-            className="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm"
+            className={INPUT_CLASS}
           >
-            <option value="">Select type…</option>
+            <option value="">Seleccionar tipo…</option>
             {slugOptions.map(({ value, label }) => (
               <option key={value} value={value}>{label}</option>
             ))}
-            <option value="other">Other</option>
+            <option value="other">Otra</option>
           </select>
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-gray-600 mb-1">File</label>
+          <label className="block text-sm font-medium text-text-primary mb-1.5">Archivo</label>
           <input
             ref={fileInputRef}
             type="file"
             accept="image/jpeg,image/png,image/webp"
             onChange={handleFileChange}
-            className="w-full text-sm text-gray-600 file:mr-2 file:py-1 file:px-3 file:rounded file:border-0 file:text-xs file:bg-indigo-600 file:text-white hover:file:bg-indigo-700"
+            className="w-full text-sm text-text-secondary file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:text-white cursor-pointer"
+            style={{ '--file-bg': '#0EA5E9' } as React.CSSProperties}
           />
         </div>
       </div>
 
       {preview && (
         <div className="relative inline-block">
-          <img src={preview} alt="preview" className="h-24 w-auto rounded-lg object-cover border border-gray-200" />
+          <img src={preview} alt="Vista previa" className="h-24 w-auto rounded-xl object-cover border border-border" />
           <button
             onClick={() => { setPreview(null); setFile(null) }}
-            className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-0.5"
+            className="absolute -top-2 -right-2 text-white rounded-full p-1"
+            style={{ backgroundColor: '#F43F5E' }}
           >
             <X className="w-3 h-3" />
           </button>
@@ -90,16 +103,17 @@ export function ImageUploader({ vehicleId }: Props) {
       )}
 
       <div className="flex items-center justify-between">
-        <p className="text-xs text-gray-400">
-          Video upload requires the <strong>Senna mobile app</strong>.
+        <p className="text-xs text-text-muted">
+          Video requiere la <span className="font-medium">app móvil de Senna</span>.
         </p>
         <button
           onClick={handleUpload}
           disabled={!file || !imageType || isPending}
-          className="flex items-center gap-1.5 bg-indigo-600 text-white text-xs px-3 py-1.5 rounded-lg hover:bg-indigo-700 disabled:opacity-40"
+          className="flex items-center gap-1.5 text-white text-xs font-bold px-4 py-2 rounded-xl transition-colors disabled:opacity-40"
+          style={{ backgroundColor: '#0EA5E9' }}
         >
-          <Upload className="w-3 h-3" />
-          {isPending ? 'Uploading…' : 'Upload'}
+          <Upload className="w-3.5 h-3.5" />
+          {isPending ? 'Subiendo…' : 'Subir'}
         </button>
       </div>
     </div>

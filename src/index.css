@@ -1,1 +1,39 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@300;400;500&display=swap');
+
+@theme {
+  /* ── Fonts ── */
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+
+  /* ── Senna palette (ported from APP tokens.ts) ── */
+  --color-canvas:         #FAFAFA;
+  --color-surface:        #FFFFFF;
+
+  --color-navy:           #1A2332;
+  --color-navy-muted:     #243044;
+
+  --color-accent:         #0EA5E9;
+  --color-accent-light:   #E0F2FE;
+  --color-accent-dark:    #0284C7;
+
+  --color-border:         #EBEBEB;
+
+  --color-text-primary:   #111111;
+  --color-text-secondary: #707070;
+  --color-text-muted:     #C0C0C0;
+
+  --color-success:        #10B981;
+  --color-success-light:  #F0FDF4;
+  --color-success-border: #BBF7D0;
+  --color-success-text:   #15803D;
+
+  --color-warning:        #F59E0B;
+  --color-warning-light:  #FFFBEB;
+  --color-warning-text:   #92400E;
+
+  --color-danger:         #F43F5E;
+  --color-danger-light:   #FFF1F2;
+  --color-danger-border:  #FECDD3;
+  --color-danger-text:    #BE123C;
+}

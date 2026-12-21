@@ -19,8 +19,8 @@ export function ImageGallery({ images, onDeleteImage, canEdit }: Props) {
 
   if (images.length === 0) {
     return (
-      <div className="border-2 border-dashed border-gray-200 rounded-xl h-48 flex items-center justify-center text-gray-400 text-sm">
-        No images uploaded yet
+      <div className="border-2 border-dashed border-border rounded-2xl h-40 flex items-center justify-center text-xs font-mono uppercase tracking-widest text-text-muted">
+        Aún no hay imágenes
       </div>
     )
   }
@@ -37,8 +37,11 @@ export function ImageGallery({ images, onDeleteImage, canEdit }: Props) {
               onClick={() => setLightbox(idx)}
             />
             {img.is_primary && (
-              <span className="absolute top-1 left-1 bg-indigo-600 text-white text-xs px-1.5 py-0.5 rounded">
-                Primary
+              <span
+                className="absolute top-1.5 left-1.5 text-white text-xs px-2 py-0.5 rounded-full font-medium"
+                style={{ backgroundColor: '#0EA5E9' }}
+              >
+                Principal
               </span>
             )}
             {canEdit && onDeleteImage && (

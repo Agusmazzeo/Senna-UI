@@ -10,10 +10,10 @@ import { useVehicleDetail, vehicleDetailKey } from '@/hooks/useVehicleDetail'
 import { VEHICLES_KEY } from '@/hooks/useMyVehicles'
 
 const STATUS_OPTIONS = [
-  { value: 1, label: 'Draft' },
-  { value: 2, label: 'Active' },
-  { value: 3, label: 'Sold' },
-  { value: 4, label: 'Inactive' },
+  { value: 1, label: 'Borrador' },
+  { value: 2, label: 'Activo' },
+  { value: 3, label: 'Vendido' },
+  { value: 4, label: 'Inactivo' },
 ]
 
 const schema = z.object({
@@ -24,6 +24,8 @@ const schema = z.object({
   status_id: z.string().optional(),
 })
 type FormValues = z.infer<typeof schema>
+
+const INPUT_CLASS = 'w-full border border-border rounded-xl px-3.5 py-2.5 text-sm bg-surface text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition-shadow'
 
 export function VehicleEditPage() {
   const { id } = useParams<{ id: string }>()
@@ -66,59 +68,63 @@ export function VehicleEditPage() {
     },
   })
 
-  if (isLoading) return <div className="p-6 animate-pulse">Loading…</div>
-  if (!vehicle) return <div className="p-6 text-red-600">Vehicle not found.</div>
+  if (isLoading) return <div className="p-6 animate-pulse text-text-muted font-mono text-sm">Cargando…</div>
+  if (!vehicle) return <div className="p-6" style={{ color: '#BE123C' }}>Vehículo no encontrado.</div>
 
   const title = [vehicle.year, vehicle.make, vehicle.model, vehicle.trim].filter(Boolean).join(' ')
 
   return (
-    <div className="p-6 max-w-2xl">
+    <div className="p-6 w-full max-w-2xl">
       <div className="flex items-center gap-4 mb-6">
-        <Link to={`/dashboard/vehicles/${id}`} className="text-gray-500 hover:text-gray-900">
+        <Link to={`/dashboard/vehicles/${id}`} className="text-text-secondary hover:text-text-primary transition-colors">
           <ArrowLeft className="w-5 h-5" />
         </Link>
         <div>
-          <h1 className="text-xl font-bold text-gray-900">Edit Vehicle</h1>
-          <p className="text-sm text-gray-500">{title}</p>
+          <h1 className="text-xl font-bold text-text-primary">Editar vehículo</h1>
+          <p className="text-sm text-text-secondary">{title}</p>
         </div>
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3 mb-4">
-          Failed to save changes.
+        <div
+          className="text-sm rounded-xl px-4 py-3 mb-5 border"
+          style={{ backgroundColor: '#FFF1F2', borderColor: '#FECDD3', color: '#BE123C' }}
+        >
+          No se pudieron guardar los cambios.
         </div>
       )}
 
-      <form onSubmit={handleSubmit((v) => mutateAsync(v))} className="space-y-6">
-        <div className="bg-white rounded-xl border border-gray-100 p-5">
-          <h2 className="text-sm font-semibold text-gray-700 mb-4">Listing Details</h2>
-          <div className="grid grid-cols-2 gap-4">
+      <form onSubmit={handleSubmit((v) => mutateAsync(v))} className="space-y-5">
+        <div className="bg-surface rounded-2xl border border-border overflow-hidden">
+          <div className="flex items-center gap-2.5 px-4 py-3 border-b border-border" style={{ backgroundColor: '#FAFAFA' }}>
+            <div className="w-0.5 h-4 rounded-full" style={{ backgroundColor: '#0EA5E9' }} />
+            <span className="text-xs font-semibold uppercase tracking-widest text-text-secondary">Datos del listado</span>
+          </div>
+          <div className="p-4 grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Price (USD)</label>
-              <input type="number" step="any" {...register('price')}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              {errors.price && <p className="text-red-600 text-xs mt-1">{errors.price.message}</p>}
+              <label className="block text-sm font-medium text-text-primary mb-1.5">Precio (MXN)</label>
+              <input type="number" step="any" {...register('price')} className={INPUT_CLASS} />
+              {errors.price && <p className="text-xs mt-1" style={{ color: '#BE123C' }}>{errors.price.message}</p>}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Odometer (km)</label>
-              <input type="number" {...register('odometer')}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              {errors.odometer && <p className="text-red-600 text-xs mt-1">{errors.odometer.message}</p>}
+              <label className="block text-sm font-medium text-text-primary mb-1.5">Kilometraje (km)</label>
+              <input type="number" {...register('odometer')} className={INPUT_CLASS} />
+              {errors.odometer && <p className="text-xs mt-1" style={{ color: '#BE123C' }}>{errors.odometer.message}</p>}
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Exterior Color</label>
-              <input type="text" {...register('exterior_color')}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <label className="block text-sm font-medium text-text-primary mb-1.5">Color exterior</label>
+              <input type="text" {...register('exterior_color')} className={INPUT_CLASS} />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Interior Color</label>
-              <input type="text" {...register('interior_color')}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <label className="block text-sm font-medium text-text-primary mb-1.5">Color interior</label>
+              <input type="text" {...register('interior_color')} className={INPUT_CLASS} />
             </div>
             <div className="col-span-2">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
-              <select {...register('status_id')}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <label className="block text-sm font-medium text-text-primary mb-1.5">Estado</label>
+              <select
+                {...register('status_id')}
+                className={INPUT_CLASS}
+              >
                 {STATUS_OPTIONS.map(({ value, label }) => (
                   <option key={value} value={value}>{label}</option>
                 ))}
@@ -127,9 +133,13 @@ export function VehicleEditPage() {
           </div>
         </div>
 
-        <button type="submit" disabled={isSubmitting}
-          className="w-full bg-indigo-600 text-white rounded-lg py-2.5 text-sm font-medium hover:bg-indigo-700 disabled:opacity-50">
-          {isSubmitting ? 'Saving…' : 'Save Changes'}
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full text-white rounded-xl py-2.5 text-sm font-bold tracking-wide transition-colors disabled:opacity-50"
+          style={{ backgroundColor: isSubmitting ? '#0284C7' : '#0EA5E9' }}
+        >
+          {isSubmitting ? 'Guardando…' : 'Guardar cambios'}
         </button>
       </form>
     </div>
