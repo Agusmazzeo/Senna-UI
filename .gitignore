@@ -5,9 +5,11 @@ node_modules/
 dist/
 dist-ssr/
 
-# Local env files
+# Local env files (templates in environments/ are committed)
 .env.local
 .env.*.local
+!environments/.env.local
+!environments/.env.develop
 
 # Logs
 npm-debug.log*
